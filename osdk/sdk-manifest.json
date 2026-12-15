@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-recruit-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiRecruit",
+  "ontologySha256": "ecdfd40b77d6f14172c84214c5c37f1c97ce69217075f33289a182903fb25ed2",
+  "ontologyMetadataSha256": "ef2614a1f057c0afac1c87ee63b535065fe1240f505029aba665adf802add163",
+  "sdkTreeSha256": "3811698ffe2175d34a70a1674a7f54571f2782830a0710a331ee557912f6303b",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "62ec70d4ae4b02e1098b80262607db2414bd413370587790806fb9cf10a7e9f0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "bab2033cfd471422a12fd16d23b6629d439b08cb4f0436ac063451425f19f822"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "808462971472d850ed1bbd76d09af96228a23fe43e7cff22ada27de942829229"
+    },
+    {
+      "path": "sdk/ontology/actions/attestGate.ts",
+      "sha256": "4aa50f023f41cc91ac868658cd191de39752e13e6788639de083424349b14127"
+    },
+    {
+      "path": "sdk/ontology/actions/computeCellPlan.ts",
+      "sha256": "621d4c355b19b87e12e75f6d8a169562985876986216cb118a71351d6e617fca"
+    },
+    {
+      "path": "sdk/ontology/actions/publishJobPosting.ts",
+      "sha256": "cc2549b77444a32d94468dcfbd761b1af960b9fb954b699bb5d36d06a98f0f2b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerDataSource.ts",
+      "sha256": "b0ce4c2dbc8ca9473d303aadd93176c1818e17db814576c493296fca89872a85"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeGateAttestation.ts",
+      "sha256": "2b53b5c1f9d3579e7792f9e7ad5c5dc605f2e03927eaf239b35f20817933db76"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5991199cf9d975c4ac1c8721542e413b571d587289248c216f2fb99e7c10c5c1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5cdb439bada77f97fa16d28f9421ca293b5e93d4b32da10fa3ae8fca5749f98e"
+    },
+    {
+      "path": "sdk/ontology/objects/CellPlan.ts",
+      "sha256": "d41881b69b22511a01fe19e4c8c1d2275c810e50d6d7dce9ac634b197e86515e"
+    },
+    {
+      "path": "sdk/ontology/objects/DataSourceAllowlistEntry.ts",
+      "sha256": "3dabc8dd3f2e21568650667dc16896c72d3f1156bdcf93bd6364f5ad334f6501"
+    },
+    {
+      "path": "sdk/ontology/objects/GateAttestation.ts",
+      "sha256": "291c00db9966ca8e50cb3e10b0c51d4a7a7f7ab3fa8fb85fa9f3624111771541"
+    },
+    {
+      "path": "sdk/ontology/objects/JobPosting.ts",
+      "sha256": "6239dd1ff5a74daec60aab0da48cf6ca0215f2e418cb601b9b49cbd864967670"
+    },
+    {
+      "path": "sdk/ontology/objects/MurakumoCell.ts",
+      "sha256": "49a064aeeac88351f8e55cfd4798f25ace4e48283a22ad7755f2aae9bbe8b271"
+    },
+    {
+      "path": "sdk/ontology/objects/RecruitActor.ts",
+      "sha256": "3bb206e5f6f4af1ae87a0663aedbd9f5f28766a3fa2f99bc9942bab9b1d8633b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
