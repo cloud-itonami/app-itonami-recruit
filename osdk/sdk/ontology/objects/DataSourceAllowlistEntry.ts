@@ -17,36 +17,38 @@ import type {
 
 export namespace DataSourceAllowlistEntry {
   export type PropertyKeys =
-    | 'accessLevel'
-    | 'actorId'
+    | 'addedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
+    | 'ingestEnabled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceType'
     | 'sourceUri'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly permittingActor: $SingleLinkAccessor<RecruitActor>;
+    readonly declaringActor: $SingleLinkAccessor<RecruitActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccessLevel'
+     *   display name: 'AddedAt'
      */
-    readonly accessLevel: $PropType['string'] | undefined;
+    readonly addedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +64,9 @@ export namespace DataSourceAllowlistEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EntityId'
      */
-    readonly entryId: $PropType['string'];
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,9 +82,21 @@ export namespace DataSourceAllowlistEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'IngestEnabled'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ingestEnabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface DataSourceAllowlistEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DataSourceAllowlistEntry';
-  primaryKeyApiName: 'entryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DataSourceAllowlistEntry.ObjectSet;
     props: DataSourceAllowlistEntry.Props;
     linksType: DataSourceAllowlistEntry.Links;
     strictProps: DataSourceAllowlistEntry.StrictProps;
-    requiredProps: 'entryId';
+    requiredProps: 'entityId';
     apiName: 'DataSourceAllowlistEntry';
-    description: "An entry in the actor manifest's data source allowlist, declaring which external sources the recruit actor may read from.";
+    description: 'An entry in the actor manifest declaring which data sources the recruit actor is permitted to ingest from.';
     displayName: 'Data Source Allowlist Entry';
     icon: {
       type: 'blueprint';
@@ -146,30 +160,30 @@ export interface DataSourceAllowlistEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      permittingActor: $ObjectMetadata.Link<RecruitActor, false>;
+      declaringActor: $ObjectMetadata.Link<RecruitActor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccessLevel'
+       *   display name: 'AddedAt'
        */
-      accessLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      addedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +199,9 @@ export interface DataSourceAllowlistEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EntityId'
        */
-      entryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +217,21 @@ export interface DataSourceAllowlistEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'IngestEnabled'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ingestEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface DataSourceAllowlistEntry extends $ObjectTypeDefinition {
     };
     rid: 'ri.DataSourceAllowlistEntry';
     status: 'ACTIVE';
-    titleProperty: 'entryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const DataSourceAllowlistEntry = {
   type: 'object',
   apiName: 'DataSourceAllowlistEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DataSourceAllowlistEntry',

@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { RecruitActor } from './RecruitActor.js';
 import type { CellPlan } from './CellPlan.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +20,35 @@ import type {
 
 export namespace JobPosting {
   export type PropertyKeys =
-    | 'collectionTarget'
+    | 'canonicalTargetId'
     | 'corporateDid'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'planId'
-    | 'postingId'
+    | 'ontologyVerificationState'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizingPlan: $SingleLinkAccessor<CellPlan>;
+    readonly anchoredPostings: RecruitActor.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly targetPosting: $SingleLinkAccessor<CellPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CollectionTarget'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly collectionTarget: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +70,12 @@ export namespace JobPosting {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +88,27 @@ export namespace JobPosting {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'PublishedAt'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly publishedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly postingId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +148,16 @@ export interface JobPosting extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'JobPosting';
-  primaryKeyApiName: 'postingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: JobPosting.ObjectSet;
     props: JobPosting.Props;
     linksType: JobPosting.Links;
     strictProps: JobPosting.StrictProps;
-    requiredProps: 'postingId';
+    requiredProps: 'entityId';
     apiName: 'JobPosting';
-    description: 'A recruitment posting that is anchored to a corporate DID and eligible for write only through a ready cell-plan.';
+    description: 'A recruitment posting anchored to a corporate DID, representing the artifact that must pass all Murakumo gates before publication.';
     displayName: 'Job Posting';
     icon: {
       type: 'blueprint';
@@ -146,24 +166,27 @@ export interface JobPosting extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingPlan: $ObjectMetadata.Link<CellPlan, false>;
+      anchoredPostings: $ObjectMetadata.Link<RecruitActor, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      targetPosting: $ObjectMetadata.Link<CellPlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'postingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CollectionTarget'
+       *   display name: 'CanonicalTargetId'
        */
-      collectionTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +208,12 @@ export interface JobPosting extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +226,27 @@ export interface JobPosting extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'PublishedAt'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      postingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +268,7 @@ export interface JobPosting extends $ObjectTypeDefinition {
     };
     rid: 'ri.JobPosting';
     status: 'ACTIVE';
-    titleProperty: 'postingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +278,7 @@ export const JobPosting = {
   type: 'object',
   apiName: 'JobPosting',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'postingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.JobPosting',

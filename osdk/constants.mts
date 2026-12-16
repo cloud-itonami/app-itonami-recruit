@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-recruit" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-recruit-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.recruitmurakumogate" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.recruitmurakumo" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiRecruit" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Recruit Murakumo Gate Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the recruit actor boundary that plans job-posting writes to a DID-anchored collection only when all seven common gates are attested." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/recruit-murakumo-gate-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Murakumo Recruit Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for anchoring job postings to corporate DIDs via Murakumo cell gate attestation, where cell plans are computed as pure functions and effects are only emitted when all seven gates are" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "recruitMurakumoToRepositoryAnchor",
+    "fromObject": "JobPosting",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "recruitMurakumoToCanonicalParent",
+    "fromObject": "JobPosting",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
+export const SDK_PACKAGE_NAME = "@itonami/recruit-murakumo-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,33 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "RecruitActor": "actorId",
-  "GateAttestation": "attestationId",
-  "CellPlan": "planId",
-  "JobPosting": "postingId",
-  "MurakumoCell": "cellId",
-  "DataSourceAllowlistEntry": "entryId"
+  "JobPosting": "entityId",
+  "MurakumoCell": "entityId",
+  "GateAttestation": "entityId",
+  "CellPlan": "entityId",
+  "DataSourceAllowlistEntry": "entityId",
+  "RecruitActor": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "attest-gate": {
-    "objectType": "GateAttestation",
-    "primaryKey": "attestationId"
+  "publish-job-posting": {
+    "objectType": "JobPosting",
+    "primaryKey": "entityId"
   },
   "compute-cell-plan": {
     "objectType": "CellPlan",
-    "primaryKey": "planId"
+    "primaryKey": "entityId"
   },
-  "publish-job-posting": {
-    "objectType": "JobPosting",
-    "primaryKey": "postingId"
-  },
-  "register-data-source": {
-    "objectType": "DataSourceAllowlistEntry",
-    "primaryKey": "entryId"
+  "attest-gate": {
+    "objectType": "GateAttestation",
+    "primaryKey": "entityId"
   },
   "revoke-gate-attestation": {
     "objectType": "GateAttestation",
-    "primaryKey": "attestationId"
+    "primaryKey": "entityId"
+  },
+  "register-data-source": {
+    "objectType": "DataSourceAllowlistEntry",
+    "primaryKey": "entityId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

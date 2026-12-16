@@ -11,18 +11,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attestGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorId: {
-      displayName: 'ActorId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    attestationId: {
-      displayName: 'AttestationId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     attestedAt: {
       displayName: 'AttestedAt';
       multiplicity: false;
@@ -33,6 +21,12 @@ export namespace attestGate {
       displayName: 'AttestedBy';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -46,6 +40,12 @@ export namespace attestGate {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -65,8 +65,20 @@ export namespace attestGate {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revoked: {
+      displayName: 'Revoked';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -86,20 +98,20 @@ export namespace attestGate {
   };
 
   /**
-   * Record a new attestation for a specific gate, verifying that the gate condition is satisfied.
+   * Records a new gate attestation binding a validation digest to VALIDATE_AND_EXECUTE admission for a specific gate.
    */
   export interface Params {
-    readonly actorId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly attestationId: ActionParam.PrimitiveType<'string'>;
-
     readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly attestedBy: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -107,7 +119,11 @@ export namespace attestGate {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revoked?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace attestGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new attestation for a specific gate, verifying that the gate condition is satisfied.
+     * Records a new gate attestation binding a validation digest to VALIDATE_AND_EXECUTE admission for a specific gate.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestGate.Params,
@@ -132,29 +148,31 @@ export namespace attestGate {
 }
 
 /**
- * Record a new attestation for a specific gate, verifying that the gate condition is satisfied.
+ * Records a new gate attestation binding a validation digest to VALIDATE_AND_EXECUTE admission for a specific gate.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [actorId]
- * @param {ActionParam.PrimitiveType<"string">} attestationId
  * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
  * @param {ActionParam.PrimitiveType<"string">} attestedBy
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} gateName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [revoked]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface attestGate extends ActionDefinition<attestGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestGate';
-    description: 'Record a new attestation for a specific gate, verifying that the gate condition is satisfied.';
+    description: 'Records a new gate attestation binding a validation digest to VALIDATE_AND_EXECUTE admission for a specific gate.';
     displayName: 'Attest Gate';
     modifiedEntities: {
       GateAttestation: {
