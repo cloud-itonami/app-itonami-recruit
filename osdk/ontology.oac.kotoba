@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.recruitmurakumogate.ontology
+(ontology cloud.itonami.recruitmurakumo.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-recruit")
-  (:iri-base "https://itonami.cloud/ns/recruit-murakumo-gate#")
+  (:iri-base "https://itonami.cloud/ns/recruit-murakumo#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :recruit-murakumo-gate/RecruitActor
+  (class :recruit-murakumo/JobPosting
     (:extends [:kotoba/Resource])
-    (:implements [:recruit-murakumo-gate/DomainGovernedArtifact])
-    (:primary-key :recruit-murakumo-gate/actorId)
-    (:required [:recruit-murakumo-gate/actorId :recruit-murakumo-gate/actorName :recruit-murakumo-gate/didAnchor :recruit-murakumo-gate/manifestUri :recruit-murakumo-gate/isActive])
-    (:invariant "A CellPlan with status :ready must have exactly 7 satisfied GateAttestations; any missing gate forces :blocked with zero effects.")
-    (:meaning "Enforces that all seven common-gates must be simultaneously attested before any effect is emitted."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :recruit-murakumo/entityId)
+    (:required [:recruit-murakumo/entityId :recruit-murakumo/title :recruit-murakumo/corporateDid :recruit-murakumo/status :recruit-murakumo/publishedAt])
+    (:invariant "A cell spec must declare exactly the gates it requires and the single MST operation it emits; no cell may declare side effects beyond :mst/p")
+    (:meaning "Pure specification of a cell's gate requirements and write permissions"))
 
-  (class :recruit-murakumo-gate/GateAttestation
+  (class :recruit-murakumo/MurakumoCell
     (:extends [:kotoba/Resource])
-    (:implements [:recruit-murakumo-gate/DomainGovernedArtifact])
-    (:primary-key :recruit-murakumo-gate/attestationId)
-    (:required [:recruit-murakumo-gate/attestationId :recruit-murakumo-gate/gateName :recruit-murakumo-gate/attestedAt :recruit-murakumo-gate/attestedBy :recruit-murakumo-gate/isVerified :recruit-murakumo-gate/actorId])
-    (:invariant "Every JobPosting.collectionTarget must match a DataSourceAllowlistEntry.sourceUri approved by the RecruitActor.")
-    (:meaning "Guarantees that the recruit actor only writes to collections declared in its allowlist."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :recruit-murakumo/entityId)
+    (:required [:recruit-murakumo/entityId :recruit-murakumo/cellName :recruit-murakumo/requiredGates :recruit-murakumo/targetCollection :recruit-murakumo/writeOperation :recruit-murakumo/active])
+    (:invariant "An attestation is valid only if its validationDigest matches the current VALIDATE_ONLY admission digest and has not been revoked.")
+    (:meaning "Immutable proof that a gate has been satisfied by a qualified actor"))
 
-  (class :recruit-murakumo-gate/CellPlan
+  (class :recruit-murakumo/GateAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:recruit-murakumo-gate/DomainGovernedArtifact])
-    (:primary-key :recruit-murakumo-gate/planId)
-    (:required [:recruit-murakumo-gate/planId :recruit-murakumo-gate/status :recruit-murakumo-gate/effectCount :recruit-murakumo-gate/missingGateCount :recruit-murakumo-gate/generatedAt :recruit-murakumo-gate/attestationId :recruit-murakumo-gate/cellId])
-    (:invariant "All MurakumoCell entries composing a CellPlan must have isPure=true; no cell may declare external I/O dependencies.")
-    (:meaning "Ensures that the cell-plan computation remains a pure function with no I/O side effects."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :recruit-murakumo/entityId)
+    (:required [:recruit-murakumo/entityId :recruit-murakumo/gateName :recruit-murakumo/attestedBy :recruit-murakumo/attestedAt :recruit-murakumo/revoked])
+    (:invariant "A plan with :status :ready must have zero missing gates and at least one effect; a plan with :status :blocked must have zero effects and lis")
+    (:meaning "Discriminated union output of the cell-plan pure function"))
 
-  (class :recruit-murakumo-gate/JobPosting
+  (class :recruit-murakumo/CellPlan
     (:extends [:kotoba/Resource])
-    (:implements [:recruit-murakumo-gate/DomainGovernedArtifact])
-    (:primary-key :recruit-murakumo-gate/postingId)
-    (:required [:recruit-murakumo-gate/postingId :recruit-murakumo-gate/title :recruit-murakumo-gate/corporateDid :recruit-murakumo-gate/collectionTarget :recruit-murakumo-gate/isPublished :recruit-murakumo-gate/planId])
-    (:invariant "Every JobPosting.corporateDid must be a valid DID:web identifier resolvable via the actor's .well-known/did.json.")
-    (:meaning "Pins every job posting to a verifiable corporate DID identity."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :recruit-murakumo/entityId)
+    (:required [:recruit-murakumo/entityId :recruit-murakumo/status :recruit-murakumo/missingGates :recruit-murakumo/effectCount :recruit-murakumo/computedAt])
+    (:invariant "An actor boundary must declare its DID, manifest URI, and allowlist; no actor may reference a data source not present in its allowlist.")
+    (:meaning "Declaration of the recruit actor's governance scope and data source permissions"))
 
-  (class :recruit-murakumo-gate/MurakumoCell
+  (class :recruit-murakumo/DataSourceAllowlistEntry
     (:extends [:kotoba/Resource])
-    (:implements [:recruit-murakumo-gate/DomainGovernedArtifact])
-    (:primary-key :recruit-murakumo-gate/cellId)
-    (:required [:recruit-murakumo-gate/cellId :recruit-murakumo-gate/cellIndex :recruit-murakumo-gate/cellType :recruit-murakumo-gate/dependsOn :recruit-murakumo-gate/isPure])
-    (:invariant "A CellPlan with :status :ready must contain only effects with :op :mst/put-record; no other operation types are permitted.")
-    (:meaning "Guarantees that effects are only emitted as :mst/put-record operations with correct collection targeting."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :recruit-murakumo/entityId)
+    (:required [:recruit-murakumo/entityId :recruit-murakumo/sourceUri :recruit-murakumo/sourceType :recruit-murakumo/ingestEnabled :recruit-murakumo/addedAt])
+    (:invariant "All seven common-gates must be simultaneously attested for any cell to transition from blocked to ready; dropping any single gate reverts th")
+    (:meaning "The seven gates that all cells must satisfy before emitting effects"))
 
-  (class :recruit-murakumo-gate/DataSourceAllowlistEntry
+  (class :recruit-murakumo/RecruitActor
     (:extends [:kotoba/Resource])
-    (:implements [:recruit-murakumo-gate/DomainGovernedArtifact])
-    (:primary-key :recruit-murakumo-gate/entryId)
-    (:required [:recruit-murakumo-gate/entryId :recruit-murakumo-gate/sourceUri :recruit-murakumo-gate/sourceType :recruit-murakumo-gate/accessLevel :recruit-murakumo-gate/isApproved :recruit-murakumo-gate/actorId])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :recruit-murakumo/entityId)
+    (:required [:recruit-murakumo/entityId :recruit-murakumo/actorDid :recruit-murakumo/manifestUri :recruit-murakumo/governanceScope :recruit-murakumo/registeredAt :recruit-murakumo/active])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An entry in the actor manifest's data source allowlist, declaring which external sources the recruit actor may read from."))
+    (:meaning "The actor boundary declaration for the recruit subject, identifying the DID and its governance scope."))
 
-  (relation :recruit-murakumo-gate/actorHasGateAttestation
-    (:from :recruit-murakumo-gate/RecruitActor)
-    (:to :recruit-murakumo-gate/GateAttestation)
-    (:foreign-key :recruit-murakumo-gate/actorId))
+  (relation :recruit-murakumo/postingAnchoredToActor
+    (:from :recruit-murakumo/JobPosting)
+    (:to :recruit-murakumo/RecruitActor)
+    (:foreign-key :recruit-murakumo/entityId))
 
-  (relation :recruit-murakumo-gate/gateAttestationSatisfiesCellPlan
-    (:from :recruit-murakumo-gate/GateAttestation)
-    (:to :recruit-murakumo-gate/CellPlan)
-    (:foreign-key :recruit-murakumo-gate/attestationId))
+  (relation :recruit-murakumo/cellRequiresGate
+    (:from :recruit-murakumo/MurakumoCell)
+    (:to :recruit-murakumo/GateAttestation)
+    (:foreign-key :recruit-murakumo/entityId))
 
-  (relation :recruit-murakumo-gate/cellPlanAuthorizesJobPosting
-    (:from :recruit-murakumo-gate/CellPlan)
-    (:to :recruit-murakumo-gate/JobPosting)
-    (:foreign-key :recruit-murakumo-gate/planId))
+  (relation :recruit-murakumo/planComputedForPosting
+    (:from :recruit-murakumo/CellPlan)
+    (:to :recruit-murakumo/JobPosting)
+    (:foreign-key :recruit-murakumo/entityId))
 
-  (relation :recruit-murakumo-gate/murakumoCellComposesCellPlan
-    (:from :recruit-murakumo-gate/MurakumoCell)
-    (:to :recruit-murakumo-gate/CellPlan)
-    (:foreign-key :recruit-murakumo-gate/cellId))
+  (relation :recruit-murakumo/actorDeclaresDataSource
+    (:from :recruit-murakumo/RecruitActor)
+    (:to :recruit-murakumo/DataSourceAllowlistEntry)
+    (:foreign-key :recruit-murakumo/entityId))
 
-  (relation :recruit-murakumo-gate/actorPermitsDataSource
-    (:from :recruit-murakumo-gate/RecruitActor)
-    (:to :recruit-murakumo-gate/DataSourceAllowlistEntry)
-    (:foreign-key :recruit-murakumo-gate/actorId))
+  (relation :recruit-murakumo/cellPlanCoversCell
+    (:from :recruit-murakumo/CellPlan)
+    (:to :recruit-murakumo/MurakumoCell)
+    (:foreign-key :recruit-murakumo/entityId))
 
-  (action :recruit-murakumo-gate/attest-gate
-    (:target :recruit-murakumo-gate/GateAttestation)
+  (cross-relation :recruit-murakumo/recruitMurakumoToRepositoryAnchor
+    (:from :recruit-murakumo/JobPosting)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :recruit-murakumo/repositoryAnchorId))
+
+  (cross-relation :recruit-murakumo/recruitMurakumoToCanonicalParent
+    (:from :recruit-murakumo/JobPosting)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :recruit-murakumo/canonicalTargetId))
+
+  (action :recruit-murakumo/publish-job-posting
+    (:target :recruit-murakumo/JobPosting)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a new attestation for a specific gate, verifying that the gate condition is satisfied."))
+    (:meaning "Publishes a job posting to the target MST collection, only permitted when the associated cell plan is in ready status with all gates attested."))
 
-  (action :recruit-murakumo-gate/compute-cell-plan
-    (:target :recruit-murakumo-gate/CellPlan)
+  (action :recruit-murakumo/compute-cell-plan
+    (:target :recruit-murakumo/CellPlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invoke the cell-plan pure function to evaluate all seven gates and produce a :blocked or :ready plan."))
+    (:meaning "Invokes the pure cell-plan function to compute a plan for a given set of attestations, returning either blocked with missing gates or ready with effect sequences."))
 
-  (action :recruit-murakumo-gate/publish-job-posting
-    (:target :recruit-murakumo-gate/JobPosting)
+  (action :recruit-murakumo/attest-gate
+    (:target :recruit-murakumo/GateAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Write a job posting to the DID-anchored collection, only permitted when a :ready cell-plan exists."))
+    (:meaning "Records a new gate attestation binding a validation digest to VALIDATE_AND_EXECUTE admission for a specific gate."))
 
-  (action :recruit-murakumo-gate/register-data-source
-    (:target :recruit-murakumo-gate/DataSourceAllowlistEntry)
+  (action :recruit-murakumo/revoke-gate-attestation
+    (:target :recruit-murakumo/GateAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Add a new data source to the actor's allowlist for governance review."))
+    (:meaning "Revokes an existing gate attestation, which will cause any dependent cell plans to transition to blocked status."))
 
-  (action :recruit-murakumo-gate/revoke-gate-attestation
-    (:target :recruit-murakumo-gate/GateAttestation)
+  (action :recruit-murakumo/register-data-source
+    (:target :recruit-murakumo/DataSourceAllowlistEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark an existing gate attestation as no longer verified, potentially blocking dependent cell-plans."))
+    (:meaning "Adds a new data source to the actor's allowlist, enabling ingestion from the specified URI."))
 
 )

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RecruitActor } from './RecruitActor.js';
-import type { CellPlan } from './CellPlan.js';
+import type { MurakumoCell } from './MurakumoCell.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +17,26 @@ import type {
 
 export namespace GateAttestation {
   export type PropertyKeys =
-    | 'actorId'
-    | 'attestationId'
     | 'attestedAt'
     | 'attestedBy'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'gateName'
     | 'governanceStatus'
-    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revoked'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actor: $SingleLinkAccessor<RecruitActor>;
-    readonly satisfiedPlans: CellPlan.ObjectSet;
+    readonly requiredByCell: $SingleLinkAccessor<MurakumoCell>;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActorId'
-     */
-    readonly actorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AttestationId'
-     */
-    readonly attestationId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -64,6 +52,12 @@ export namespace GateAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
@@ -73,6 +67,12 @@ export namespace GateAttestation {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -94,9 +94,21 @@ export namespace GateAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Revoked'
+     */
+    readonly revoked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +142,16 @@ export interface GateAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GateAttestation';
-  primaryKeyApiName: 'attestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GateAttestation.ObjectSet;
     props: GateAttestation.Props;
     linksType: GateAttestation.Links;
     strictProps: GateAttestation.StrictProps;
-    requiredProps: 'attestationId';
+    requiredProps: 'entityId';
     apiName: 'GateAttestation';
-    description: 'A single attestation record proving that one of the seven common gates has been satisfied.';
+    description: 'An attestation record proving that a specific gate has been satisfied by a qualified actor, binding to a validation digest.';
     displayName: 'Gate Attestation';
     icon: {
       type: 'blueprint';
@@ -148,31 +160,18 @@ export interface GateAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actor: $ObjectMetadata.Link<RecruitActor, false>;
-      satisfiedPlans: $ObjectMetadata.Link<CellPlan, true>;
+      requiredByCell: $ObjectMetadata.Link<MurakumoCell, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActorId'
-       */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AttestationId'
-       */
-      attestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +187,12 @@ export interface GateAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -197,6 +202,12 @@ export interface GateAttestation extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +229,21 @@ export interface GateAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Revoked'
+       */
+      revoked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +259,7 @@ export interface GateAttestation extends $ObjectTypeDefinition {
     };
     rid: 'ri.GateAttestation';
     status: 'ACTIVE';
-    titleProperty: 'attestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +269,7 @@ export const GateAttestation = {
   type: 'object',
   apiName: 'GateAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GateAttestation',

@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeCellPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationId: {
-      displayName: 'AttestationId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    cellId: {
-      displayName: 'CellId';
+    computedAt: {
+      displayName: 'ComputedAt';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,17 +41,17 @@ export namespace computeCellPlan {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,16 +59,22 @@ export namespace computeCellPlan {
       nullable: false;
       type: 'string';
     };
-    missingGateCount: {
-      displayName: 'MissingGateCount';
+    missingGates: {
+      displayName: 'MissingGates';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
-    planId: {
-      displayName: 'PlanId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     status: {
@@ -92,12 +98,12 @@ export namespace computeCellPlan {
   };
 
   /**
-   * Invoke the cell-plan pure function to evaluate all seven gates and produce a :blocked or :ready plan.
+   * Invokes the pure cell-plan function to compute a plan for a given set of attestations, returning either blocked with missing gates or ready with effect sequences.
    */
   export interface Params {
-    readonly attestationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly cellId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,15 +111,17 @@ export namespace computeCellPlan {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly missingGateCount: ActionParam.PrimitiveType<'integer'>;
+    readonly missingGates: ActionParam.PrimitiveType<'string'>;
 
-    readonly planId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +133,7 @@ export namespace computeCellPlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invoke the cell-plan pure function to evaluate all seven gates and produce a :blocked or :ready plan.
+     * Invokes the pure cell-plan function to compute a plan for a given set of attestations, returning either blocked with missing gates or ready with effect sequences.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeCellPlan.Params,
@@ -140,22 +148,23 @@ export namespace computeCellPlan {
 }
 
 /**
- * Invoke the cell-plan pure function to evaluate all seven gates and produce a :blocked or :ready plan.
+ * Invokes the pure cell-plan function to compute a plan for a given set of attestations, returning either blocked with missing gates or ready with effect sequences.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [attestationId]
- * @param {ActionParam.PrimitiveType<"string">} [cellId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} effectCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} missingGateCount
- * @param {ActionParam.PrimitiveType<"string">} planId
+ * @param {ActionParam.PrimitiveType<"string">} missingGates
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +172,7 @@ export namespace computeCellPlan {
 export interface computeCellPlan extends ActionDefinition<computeCellPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeCellPlan';
-    description: 'Invoke the cell-plan pure function to evaluate all seven gates and produce a :blocked or :ready plan.';
+    description: 'Invokes the pure cell-plan function to compute a plan for a given set of attestations, returning either blocked with missing gates or ready with effect sequences.';
     displayName: 'Compute Cell Plan';
     modifiedEntities: {
       CellPlan: {

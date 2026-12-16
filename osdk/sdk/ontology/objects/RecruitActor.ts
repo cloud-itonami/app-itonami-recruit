@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GateAttestation } from './GateAttestation.js';
+import type { JobPosting } from './JobPosting.js';
 import type { DataSourceAllowlistEntry } from './DataSourceAllowlistEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,36 +18,46 @@ import type {
 
 export namespace RecruitActor {
   export type PropertyKeys =
-    | 'actorId'
-    | 'actorName'
+    | 'active'
+    | 'actorDid'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didAnchor'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'governanceScope'
     | 'governanceStatus'
-    | 'isActive'
     | 'manifestUri'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly allowedSources: DataSourceAllowlistEntry.ObjectSet;
-    readonly gateAttestations: GateAttestation.ObjectSet;
+    readonly allowlistEntries: DataSourceAllowlistEntry.ObjectSet;
+    readonly anchorActor: $SingleLinkAccessor<JobPosting>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'Active'
      */
-    readonly actorId: $PropType['string'];
+    readonly active: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorName'
+     *   display name: 'ActorDid'
      */
-    readonly actorName: $PropType['string'] | undefined;
+    readonly actorDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +67,15 @@ export namespace RecruitActor {
     /**
      *   property status: active
      *
-     *   display name: 'DidAnchor'
-     */
-    readonly didAnchor: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,21 +85,39 @@ export namespace RecruitActor {
     /**
      *   property status: active
      *
+     *   display name: 'GovernanceScope'
+     */
+    readonly governanceScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ManifestUri'
      */
     readonly manifestUri: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +151,16 @@ export interface RecruitActor extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RecruitActor';
-  primaryKeyApiName: 'actorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RecruitActor.ObjectSet;
     props: RecruitActor.Props;
     linksType: RecruitActor.Links;
     strictProps: RecruitActor.StrictProps;
-    requiredProps: 'actorId';
+    requiredProps: 'entityId';
     apiName: 'RecruitActor';
-    description: 'The named actor boundary declared in actor-manifest.jsonld, identified by its DID:web anchor.';
+    description: 'The actor boundary declaration for the recruit subject, identifying the DID and its governance scope.';
     displayName: 'Recruit Actor';
     icon: {
       type: 'blueprint';
@@ -141,31 +169,37 @@ export interface RecruitActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      allowedSources: $ObjectMetadata.Link<DataSourceAllowlistEntry, true>;
-      gateAttestations: $ObjectMetadata.Link<GateAttestation, true>;
+      allowlistEntries: $ObjectMetadata.Link<DataSourceAllowlistEntry, true>;
+      anchorActor: $ObjectMetadata.Link<JobPosting, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'actorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'Active'
        */
-      actorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorName'
+       *   display name: 'ActorDid'
        */
-      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,15 +209,15 @@ export interface RecruitActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidAnchor'
-       */
-      didAnchor: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +227,39 @@ export interface RecruitActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GovernanceScope'
+       */
+      governanceScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ManifestUri'
        */
       manifestUri: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +275,7 @@ export interface RecruitActor extends $ObjectTypeDefinition {
     };
     rid: 'ri.RecruitActor';
     status: 'ACTIVE';
-    titleProperty: 'actorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +285,7 @@ export const RecruitActor = {
   type: 'object',
   apiName: 'RecruitActor',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'actorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RecruitActor',

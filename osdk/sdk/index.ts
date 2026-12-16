@@ -14,8 +14,10 @@ export {
   CellPlan,
   DataSourceAllowlistEntry,
   GateAttestation,
+  RepositoryAnchor,
   JobPosting,
   MurakumoCell,
+  SekaiShushuDomain,
   RecruitActor,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

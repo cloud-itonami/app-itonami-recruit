@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerDataSource {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    accessLevel: {
-      displayName: 'AccessLevel';
+    addedAt: {
+      displayName: 'AddedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
-    actorId: {
-      displayName: 'ActorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -35,8 +35,8 @@ export namespace registerDataSource {
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,11 +53,23 @@ export namespace registerDataSource {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ingestEnabled: {
+      displayName: 'IngestEnabled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sourceType: {
       displayName: 'SourceType';
@@ -86,24 +98,28 @@ export namespace registerDataSource {
   };
 
   /**
-   * Add a new data source to the actor's allowlist for governance review.
+   * Adds a new data source to the actor's allowlist, enabling ingestion from the specified URI.
    */
   export interface Params {
-    readonly accessLevel: ActionParam.PrimitiveType<'string'>;
+    readonly addedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly actorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ingestEnabled: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceType: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace registerDataSource {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Add a new data source to the actor's allowlist for governance review.
+     * Adds a new data source to the actor's allowlist, enabling ingestion from the specified URI.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerDataSource.Params,
@@ -132,20 +148,22 @@ export namespace registerDataSource {
 }
 
 /**
- * Add a new data source to the actor's allowlist for governance review.
+ * Adds a new data source to the actor's allowlist, enabling ingestion from the specified URI.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} accessLevel
- * @param {ActionParam.PrimitiveType<"string">} [actorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [addedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entryId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"boolean">} ingestEnabled
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceType
  * @param {ActionParam.PrimitiveType<"string">} sourceUri
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +172,7 @@ export namespace registerDataSource {
 export interface registerDataSource extends ActionDefinition<registerDataSource.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerDataSource';
-    description: "Add a new data source to the actor's allowlist for governance review.";
+    description: "Adds a new data source to the actor's allowlist, enabling ingestion from the specified URI.";
     displayName: 'Register Data Source';
     modifiedEntities: {
       DataSourceAllowlistEntry: {

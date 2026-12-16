@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishJobPosting {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    collectionTarget: {
-      displayName: 'CollectionTarget';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     corporateDid: {
@@ -35,6 +35,12 @@ export namespace publishJobPosting {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,20 +53,26 @@ export namespace publishJobPosting {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    planId: {
-      displayName: 'PlanId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    postingId: {
-      displayName: 'PostingId';
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    status: {
+      displayName: 'Status';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +98,10 @@ export namespace publishJobPosting {
   };
 
   /**
-   * Write a job posting to the DID-anchored collection, only permitted when a :ready cell-plan exists.
+   * Publishes a job posting to the target MST collection, only permitted when the associated cell plan is in ready status with all gates attested.
    */
   export interface Params {
-    readonly collectionTarget: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly corporateDid: ActionParam.PrimitiveType<'string'>;
 
@@ -97,15 +109,19 @@ export namespace publishJobPosting {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly planId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly postingId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly status: ActionParam.PrimitiveType<'string'>;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace publishJobPosting {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Write a job posting to the DID-anchored collection, only permitted when a :ready cell-plan exists.
+     * Publishes a job posting to the target MST collection, only permitted when the associated cell plan is in ready status with all gates attested.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishJobPosting.Params,
@@ -132,21 +148,23 @@ export namespace publishJobPosting {
 }
 
 /**
- * Write a job posting to the DID-anchored collection, only permitted when a :ready cell-plan exists.
+ * Publishes a job posting to the target MST collection, only permitted when the associated cell plan is in ready status with all gates attested.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} collectionTarget
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} corporateDid
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} [planId]
- * @param {ActionParam.PrimitiveType<"string">} postingId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace publishJobPosting {
 export interface publishJobPosting extends ActionDefinition<publishJobPosting.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishJobPosting';
-    description: 'Write a job posting to the DID-anchored collection, only permitted when a :ready cell-plan exists.';
+    description: 'Publishes a job posting to the target MST collection, only permitted when the associated cell plan is in ready status with all gates attested.';
     displayName: 'Publish Job Posting';
     modifiedEntities: {
       JobPosting: {
